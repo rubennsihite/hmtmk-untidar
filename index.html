@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HMTMK UNTIDAR | Official Website</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,700;1,600&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --maroon: #800000;
+            --kuning-aksen: #ffcc00;
+            --dark-bg: #0f0a0a;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #f3f4f6;
+            font-family: 'Exo 2', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-robotik, .font-heading { font-family: 'Chakra Petch', sans-serif; }
+
+        .bg-circuit {
+            background-image: radial-gradient(var(--maroon) 0.5px, transparent 0.5px);
+            background-size: 30px 30px;
+            opacity: 0.15;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            transform: translateZ(0);
+            will-change: transform;
+        }
+
+        .glass {
+            background: rgba(43, 29, 29, 0.75);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(128, 0, 0, 0.3);
+        }
+
+        .neon-text-yellow { color: var(--kuning-aksen); text-shadow: 0 0 10px rgba(255, 204, 0, 0.5); }
+
+        .btn-neon-yellow {
+            transition: all 0.3s ease;
+            border: 1px solid var(--kuning-aksen);
+            color: var(--kuning-aksen);
+        }
+        .btn-neon-yellow:hover {
+            background: var(--kuning-aksen);
+            color: black;
+            box-shadow: 0 0 20px var(--kuning-aksen);
+        }
+
+        #sidebar {
+            transform: translateX(-100%);
+            transition: transform 0.4s cubic-bezier(0.77,0.2,0.05,1.0);
+            background: rgba(15, 10, 10, 0.98);
+            border-right: 2px solid var(--maroon);
+            overflow-y: auto; 
+            max-height: 100vh;
+            position: fixed;
+            top: 0; left: 0; height: 100%; w-72; z-50;
+        }
+        #sidebar::-webkit-scrollbar { width: 3px; }
+        #sidebar::-webkit-scrollbar-thumb { background: var(--maroon); }
+        #sidebar.open { transform: translateX(0); }
+
+        .floating-wa {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.5);
+            z-index: 100;
+            animation: pulse-wa 2s infinite;
+        }
+
+        @keyframes pulse-wa {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; }
+        .accordion-active .accordion-content { max-height: 2000px; }
+        .filter-btn.active { background-color: var(--kuning-aksen); color: black; box-shadow: 0 0 15px var(--kuning-aksen); }
+        .galeri-overlay { opacity: 0; background: rgba(128, 0, 0, 0.85); transition: opacity 0.3s ease; position: absolute; inset: 0; }
+        .galeri-card:hover .galeri-overlay { opacity: 1; }
+
+        nav.glass {
+            background: linear-gradient(to bottom, rgba(15, 10, 10, 0.8), transparent);
+            backdrop-filter: blur(0px);
+            border: none;
+            box-shadow: none;
+        }
+
+        #slider-images {
+            display: flex;
+            flex-direction: row;
+            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+            height: 100vh;
+            width: 100%;
+            will-change: transform;
+        }
+
+        .carousel-slide {
+            flex: 0 0 100%;
+            min-width: 100%;
+            height: 100vh;
+            position: relative;
+        }
+
+        .dot {
+            width: 10px; height: 10px; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer; transition: all 0.3s ease;
+            border: 1px solid rgba(255, 204, 0, 0.3);
+        }
+        .dot.active {
+            background: var(--kuning-aksen);
+            box-shadow: 0 0 10px var(--kuning-aksen);
+            width: 25px; border-radius: 5px;
+        }
+
+        @media (max-width: 768px) {
+            #home h1 { font-size: 2.5rem !important; line-height: 1.2; }
+            #home p { font-size: 1rem !important; margin-bottom: 1.5rem; }
+            .nav-btn-custom { padding: 0.5rem !important; font-size: 0.8rem; }
+            .slider-arrow { display: none !important; }
+            #home { min-height: auto !important; }
+            #slider-images { height: auto !important; }
+            .carousel-slide, .carousel-slide img {
+                height: auto !important;
+                aspect-ratio: 16 / 9;
+                object-fit: contain;
+                background-color: var(--dark-bg);
+                max-height: 50vh;
+            }
+            #pengumuman { padding-top: 2rem !important; }
+        }
+
+        @media (min-width: 769px) {
+            #home { height: 100vh; }
+            .carousel-slide img { height: 100vh; object-fit: cover; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-circuit"></div>
+
+    <nav class="fixed top-0 w-full z-50 glass">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <button onclick="toggleSidebar()" class="text-white text-2xl hover:text-[var(--kuning-aksen)] transition">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="flex items-center gap-2">
+                <span class="font-robotik text-sm font-bold neon-text-yellow hidden sm:block uppercase tracking-tighter">HMTMK UNTIDAR</span>
+                <img src="https://i.ibb.co.com/n87wRxF2/logohmtmk.png" alt="HMTMK" class="h-10">
+                <img src="https://i.ibb.co.com/zVN7g4xB/Universitas-Tidar.png" alt="Untidar" class="h-10">
+            </div>
+        </div>
+    </nav>
+
+    <div id="sidebar" class="fixed top-0 left-0 h-full w-72 z-[60] p-8 shadow-2xl">
+        <button onclick="toggleSidebar()" class="absolute top-6 right-6 text-xl text-gray-400 hover:text-white">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="mt-12 space-y-6 font-heading uppercase tracking-widest text-lg text-gray-300">
+            <a href="#home" onclick="toggleSidebar()" class="block hover:text-[var(--kuning-aksen)] transition">Home</a>
+            <a href="#profil" onclick="toggleSidebar()" class="block hover:text-[var(--kuning-aksen)] transition">Profil</a>
+            <a href="#visi" onclick="toggleSidebar()" class="block hover:text-[var(--kuning-aksen)] transition">Visi & Misi</a>
+            <a href="#pengumuman" onclick="toggleSidebar()" class="block hover:text-[var(--kuning-aksen)] transition">Pengumuman</a>
+            <a href="#fungsionaris" onclick="toggleSidebar()" class="block hover:text-[var(--kuning-aksen)] transition">Fungsionaris</a>
+            <a href="#proker" onclick="toggleSidebar()" class="block hover:text-[var(--kuning-aksen)] transition">Event & Proker</a>
+            <div class="mb-6">
+                <button class="w-full py-2 text-left flex justify-between items-center group transition" onclick="toggleAccordion(this)">
+                    <span class="font-heading uppercase tracking-widest text-lg text-gray-300 group-hover:text-[var(--kuning-aksen)]">
+                        Sosial Media & Kontak
+                    </span>
+                    <i class="fas fa-chevron-down text-xs text-gray-500 transition-transform group-hover:text-[var(--kuning-aksen)]"></i>
+                </button>
+                
+                <div class="accordion-content pl-4">
+                    <div class="py-4 space-y-5 border-l border-maroon/30 ml-1 pl-4">
+                        <a href="https://www.instagram.com/hmtmk_untidar" target="_blank" class="block group transition">
+                            <span class="font-robotik text-sm text-gray-400 group-hover:text-yellow-500 uppercase tracking-widest flex items-center gap-3">
+                                <i class="fab fa-instagram text-xs"></i> Instagram
+                            </span>
+                        </a>
+                        
+                        <a href="https://www.tiktok.com/@hmtmk_untidar" target="_blank" class="block group transition">
+                            <span class="font-robotik text-sm text-gray-400 group-hover:text-yellow-500 uppercase tracking-widest flex items-center gap-3">
+                                <i class="fab fa-tiktok text-xs"></i> TikTok
+                            </span>
+                        </a>
+                        
+                        <a href="mailto:untidarhmtmk@gmail.com" class="block group transition">
+                            <span class="font-robotik text-sm text-gray-400 group-hover:text-yellow-500 uppercase tracking-widest flex items-center gap-3">
+                                <i class="fas fa-envelope text-xs"></i> Email Resmi
+                            </span>
+                        </a>
+
+                        <div class="pt-2">
+                            <p class="text-[10px] text-maroon uppercase font-bold mb-3 tracking-tighter">Narahubung WA:</p>
+                            <div class="space-y-4">
+                                <a href="https://wa.me/6285877152698?text=Halo%20Humas%20HMTMK,%20saya%20ingin%20mengirim%20surat%20masuk..." target="_blank" class="block group">
+                                    <span class="font-robotik text-[11px] text-gray-500 group-hover:text-white uppercase tracking-wider italic">Surat Masuk</span>
+                                </a>
+                                <a href="https://wa.me/6282322886299?text=Halo%20Humas%20HMTMK,%20saya%20ingin%20mengajukan%20kerja%20sama%20Media%20Partner..." target="_blank" class="block group">
+                                    <span class="font-robotik text-[11px] text-gray-500 group-hover:text-white uppercase tracking-wider italic">Media Partner</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <a href="#dokumentasi" onclick="toggleSidebar()" class="block hover:text-[var(--kuning-aksen)] transition">Dokumentasi</a>
+            <a href="https://forms.gle/p74vTeubdKrqPMs86" target="_blank" onclick="toggleSidebar()" class="block neon-text-yellow border-t border-maroon/30 pt-4 mb-20">
+                    Kotak Aspirasi
+                </a>
+          </div>
+        
+    </div>
+    <div id="overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/70 z-[55] hidden backdrop-blur-sm"></div>
+
+    <section id="home" class="relative w-full overflow-hidden bg-black pt-20 md:pt-0">
+        <div id="slider-loader" class="absolute inset-0 flex items-center justify-center z-[40]">
+            <div class="inline-block animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-yellow-500"></div>
+        </div>
+
+        <div id="slider-images" class="flex w-full transition-transform duration-700 ease-in-out"></div>
+
+        <button onclick="prevSlide()" class="absolute left-4 top-1/2 -translate-y-1/2 z-30 text-white/50 hover:text-yellow-500 text-2xl md:text-4xl transition duration-300">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button onclick="nextSlide()" class="absolute right-4 top-1/2 -translate-y-1/2 z-30 text-white/50 hover:text-yellow-500 text-2xl md:text-4xl transition duration-300">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <div id="slider-dots" class="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex gap-2">
+            </div>
+    </section>
+
+    <section id="pengumuman" class="py-24 container mx-auto px-6">
+        <h2 class="font-robotik text-4xl text-center mb-16 uppercase" data-aos="fade-up">
+            Pengumuman <span class="neon-text-yellow">& Highlight</span>
+        </h2>
+        
+        <div id="berita-loader" class="text-center py-10">
+            <div class="inline-block animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[var(--kuning-aksen)]"></div>
+            <p class="mt-4 font-heading uppercase text-xs tracking-widest text-gray-500">Menghubungkan ke Server...</p>
+        </div>
+
+        <div id="berita-container" class="grid md:grid-cols-2 gap-8">
+            </div>
+    </section>
+
+    <section id="profil" class="py-24 container mx-auto px-6">
+        <div class="grid md:grid-cols-2 gap-10">
+            <div class="glass p-8 rounded-2xl border-l-4 border-[var(--maroon)]" data-aos="fade-right">
+                <h2 class="font-robotik text-2xl mb-4 neon-text-yellow uppercase text-left">Profil Singkat</h2>
+                <p class="leading-relaxed text-gray-300 text-left">Himpunan Mahasiswa Teknik Mekatronika (HMTMK) Universitas Tidar adalah organisasi kemahasiswaan yang menjadi rumah bagi para calon engineer mekatronika. Kami berdedikasi untuk mengembangkan potensi, inovasi, dan solidaritas mahasiswa.</p>
+            </div>
+            <div class="glass p-8 rounded-2xl border-2 border-yellow-600/20 text-left" data-aos="fade-left">
+                <div class="flex items-center gap-4 mb-4">
+                    <i class="fas fa-lightbulb text-4xl neon-text-yellow animate-pulse"></i>
+                    <h2 class="font-robotik text-2xl neon-text-yellow italic uppercase">Taukah Kalian?</h2>
+                </div>
+                <p class="leading-relaxed text-gray-200 font-semibold italic">Program Studi S1 Teknik Mekatronika di Indonesia baru ada 2 loh! Salah satunya ada di Universitas Tidar. Artinya, kamu termasuk generasi perintis di bidang Industri 5.0!</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="visi" class="py-24 bg-coklat-tua/20">
+        <div class="container mx-auto px-6">
+            <!-- Header Utama -->
+            <h2 class="font-robotik text-4xl text-center mb-16 uppercase" data-aos="fade-up">
+                Visi & <span class="neon-text-yellow">Misi</span>
+            </h2>
+            
+            <!-- Kotak Visi -->
+            <div class="glass p-10 rounded-3xl mb-12 border-t border-maroon/50" data-aos="fade-up">
+                <h3 class="font-heading text-3xl mb-4 neon-text-yellow italic uppercase text-center">Visi</h3>
+                <p class="text-xl italic text-gray-100 leading-relaxed font-light text-center">
+                    "Terwujudnya HMTMK UNTIDAR sebagai organisasi yang adaptif, inovatif, dan harmonis dengan menguatkan asas kekeluargaan, serta berkontribusi positif dalam melaksanakan Tri Dharma Perguruan Tinggi."
+                </p>
+            </div>
+
+            <!-- Judul Misi (Warna diubah menjadi putih) -->
+            <div class="mb-10" data-aos="fade-up">
+                <h3 class="font-heading text-3xl text-white italic uppercase text-center">Misi</h3>
+                <div class="w-24 h-1 bg-maroon mx-auto mt-2 rounded-full"></div>
+            </div>
+
+            <!-- Grid Item Misi -->
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass p-6 rounded-xl border-b-2 border-maroon" data-aos="flip-up">
+                    <i class="fas fa-cog mb-4 text-3xl neon-text-yellow"></i>
+                    <p class="text-sm">Mengembangkan budaya akademik yang unggul dengan mendorong inovasi, prestasi, dan produktivitas mahasiswa.</p>
+                </div>
+                <div class="glass p-6 rounded-xl border-b-2 border-maroon" data-aos="flip-up" data-aos-delay="100">
+                    <i class="fas fa-users-cog mb-4 text-3xl neon-text-yellow"></i>
+                    <p class="text-sm">Menghadirkan program yang berkontribusi bagi masyarakat sekaligus membentuk karakter mahasiswa yang peduli dan tanggung jawab.</p>
+                </div>
+                <div class="glass p-6 rounded-xl border-b-2 border-maroon" data-aos="flip-up" data-aos-delay="200">
+                    <i class="fas fa-handshake mb-4 text-3xl neon-text-yellow"></i>
+                    <p class="text-sm">Membangun lingkungan organisasi yang adaptif, kolaboratif, dan berlandaskan kekeluargaan untuk menciptakan lingkungan HMTMK UNTIDAR yang harmonis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="fungsionaris" class="py-24 bg-black/40">
+        <div class="container mx-auto px-6">
+            <h2 class="font-robotik text-4xl text-center mb-16 uppercase" data-aos="fade-down">Struktur <span class="neon-text-yellow">Organisasi</span></h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12 text-center">
+                <div class="glass p-4 rounded-lg border-b-2 border-maroon">
+                    <p class="text-[var(--kuning-aksen)] text-xs font-bold uppercase tracking-widest">Ketua Umum</p>
+                    <p class="font-robotik text-sm">Insan Langit Mahardhika</p>
+                </div>
+                <div class="glass p-4 rounded-lg border-b-2 border-maroon">
+                    <p class="text-[var(--kuning-aksen)] text-xs font-bold uppercase tracking-widest">Wakil Ketua Umum</p>
+                    <p class="font-robotik text-sm">Najma Maghfirati Tsania</p>
+                </div>
+                <div class="glass p-4 rounded-lg border-b-2 border-maroon">
+                    <p class="text-[var(--kuning-aksen)] text-xs font-bold uppercase tracking-widest">Sekretaris Umum</p>
+                    <p class="font-robotik text-sm">Arkan Priatama</p>
+                </div>
+                <div class="glass p-4 rounded-lg border-b-2 border-maroon">
+                    <p class="text-[var(--kuning-aksen)] text-xs font-bold uppercase tracking-widest">Bendahara Umum</p>
+                    <p class="font-robotik text-sm">Tria Sasi Nurani</p>
+                </div>
+            </div>
+
+            <div class="space-y-4 max-w-4xl mx-auto">
+                <div class="glass rounded-xl overflow-hidden border border-white/5">
+                    <button class="w-full p-6 text-left flex justify-between items-center hover:bg-white/5 transition" onclick="toggleAccordion(this)">
+                        <span class="font-heading text-lg uppercase tracking-widest"><i class="fas fa-graduation-cap mr-3 neon-text-yellow"></i>Bidang Kemahasiswaan</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <div class="py-4 border-t border-white/10 text-left">
+                            <p class="mb-4 font-robotik italic text-sm"><span class="neon-text-yellow">Kabid:</span> Nabil Mirza Muhammad</p>
+                            <div class="grid md:grid-cols-2 gap-4 text-left">
+                                <div class="p-3 bg-black/30 rounded border-l-2 border-maroon text-sm">Divisi PSDM: Arkhab Rafi Aji</div>
+                                <div class="p-3 bg-black/30 rounded border-l-2 border-maroon text-sm">Divisi ADKESMA: Anindya Septiara Pasha</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass rounded-xl overflow-hidden border border-white/5">
+                    <button class="w-full p-6 text-left flex justify-between items-center hover:bg-white/5 transition" onclick="toggleAccordion(this)">
+                        <span class="font-heading text-lg uppercase tracking-widest"><i class="fas fa-broadcast-tower mr-3 neon-text-yellow"></i>Bidang HUMINFO</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <div class="py-4 border-t border-white/10 text-left">
+                            <p class="mb-4 font-robotik italic text-sm"><span class="neon-text-yellow">Kabid:</span> Muhammad Hanif Irfaanudin</p>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="p-3 bg-black/30 rounded border-l-2 border-maroon text-sm">Divisi HUMAS: Adam Adhinova</div>
+                                <div class="p-3 bg-black/30 rounded border-l-2 border-maroon text-sm">Divisi MEDINFO: Ruben Barichello Plaston Sihite</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass rounded-xl overflow-hidden border border-white/5">
+                    <button class="w-full p-6 text-left flex justify-between items-center hover:bg-white/5 transition" onclick="toggleAccordion(this)">
+                        <span class="font-heading text-lg uppercase tracking-widest"><i class="fas fa-flask mr-3 neon-text-yellow"></i>Bidang LITBANG</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <div class="py-4 border-t border-white/10 text-left">
+                            <p class="mb-4 font-robotik italic text-sm"><span class="neon-text-yellow">Kabid:</span> Ahmad Faishal Baihaqi</p>
+                            <div class="p-3 bg-black/30 rounded border-l-2 border-maroon text-sm italic text-gray-400">Pusat riset dan pengembangan teknologi mekatronika.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass rounded-xl overflow-hidden border border-white/5">
+                    <button class="w-full p-6 text-left flex justify-between items-center hover:bg-white/5 transition" onclick="toggleAccordion(this)">
+                        <span class="font-heading text-lg uppercase tracking-widest"><i class="fas fa-hands-helping mr-3 neon-text-yellow"></i>Bidang SOSMAS</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <div class="py-4 border-t border-white/10 text-left">
+                            <p class="mb-4 font-robotik italic text-sm"><span class="neon-text-yellow">Kabid:</span> Arif Ikhwan Nur Ichsan</p>
+                            <div class="p-3 bg-black/30 rounded border-l-2 border-maroon text-sm italic text-gray-400">Bidang pengabdian masyarakat dan kepedulian sosial.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass rounded-xl overflow-hidden border border-white/5">
+                    <button class="w-full p-6 text-left flex justify-between items-center hover:bg-white/5 transition" onclick="toggleAccordion(this)">
+                        <span class="font-heading text-lg uppercase tracking-widest"><i class="fas fa-robot mr-3 neon-text-yellow"></i>Bidang Peminatan</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <div class="py-4 border-t border-white/10 text-left">
+                            <p class="mb-4 font-robotik italic text-sm"><span class="neon-text-yellow">Kabid:</span> Dika Tri Kurniyawan</p>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="p-3 bg-black/30 rounded border-l-2 border-maroon text-sm">Divisi Akademik: Natanael Dimas Prakoso</div>
+                                <div class="p-3 bg-black/30 rounded border-l-2 border-maroon text-sm">Divisi Non-Akademik: Ibnu Hamdun Heriana</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="text-center mt-12 text-gray-500 italic text-xs tracking-widest uppercase">Didukung oleh 24 Staf Hebat HMTMK UNTIDAR</p>
+        </div>
+    </section>
+
+    <section id="proker" class="py-24 container mx-auto px-6">
+        <h2 class="font-robotik text-4xl text-center mb-16 uppercase" data-aos="fade-up">Event <span class="neon-text-yellow">& Proker</span></h2>
+        
+        <div id="proker-loader" class="text-center py-10">
+            <div class="inline-block animate-spin rounded-full h-8 w-8 border-t-2 border-yellow-500"></div>
+        </div>
+
+        <div id="proker-container" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            </div>
+    </section>
+
+    <section id="dokumentasi" class="py-24 bg-black/20 text-center">
+        <div class="container mx-auto px-6">
+            <h2 class="font-robotik text-4xl mb-4 uppercase" data-aos="fade-up">Dokumentasi <span class="neon-text-yellow">HMTMK</span></h2>
+            <p class="text-gray-500 mb-12 font-heading tracking-widest text-sm uppercase italic">Moving Together with Technology</p>
+            
+            <div id="filter-container" class="flex flex-wrap justify-center gap-3 mb-12" data-aos="fade-up">
+                <button onclick="filterGaleri('Semua')" class="filter-btn active px-6 py-2 rounded-full border border-yellow-500 text-yellow-500 text-xs font-bold uppercase transition-all duration-300 hover:bg-yellow-500 hover:text-black">Semua</button>
+            </div>
+
+            <div id="galeri-loader" class="py-10">
+                <div class="inline-block animate-spin rounded-full h-8 w-8 border-t-2 border-yellow-500"></div>
+            </div>
+            <div id="galeri-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                </div>
+        </div>
+    </section>
+
+    <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-[150] hidden bg-black/95 backdrop-blur-xl flex items-center justify-center p-4">
+        <button class="absolute top-10 right-10 text-white text-4xl hover:text-yellow-500">&times;</button>
+        <img id="lightbox-img" src="" class="max-w-full max-h-[85vh] rounded-xl shadow-2xl border-2 border-white/10 transition-transform duration-500">
+    </div>
+
+    <section id="aspirasi" class="py-24 container mx-auto px-6">
+        <div class="glass p-12 rounded-[3rem] text-center border-2 border-maroon/30 relative overflow-hidden" data-aos="zoom-in">
+            <h2 class="font-robotik text-4xl mb-6 uppercase">Suarakan <span class="neon-text-yellow">Aspirasimu!</span></h2>
+            <p class="text-gray-300 mb-10 max-w-2xl mx-auto">Kritik, saran, dan ide kreatifmu adalah bahan bakar kemajuan HMTMK UNTIDAR. Jangan ragu untuk berbagi demi masa depan yang lebih baik.</p>
+            <a href="https://forms.gle/p74vTeubdKrqPMs86" target="_blank" class="btn-neon-yellow px-12 py-4 rounded-full font-bold uppercase tracking-[0.2em] inline-block font-robotik">
+                Kirim Aspirasimu
+            </a>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-maroon/20 glass rounded-t-[3rem]">
+        <div class="container mx-auto px-6 flex flex-col items-center text-center">
+            <div class="flex gap-4 mb-8">
+                <img src="https://i.ibb.co.com/n87wRxF2/logohmtmk.png" alt="HMTMK" class="h-14">
+                <img src="https://i.ibb.co.com/spg1QTJJ/LOGO-BLU-CIRCLE.png" alt="BLU" class="h-14">
+                <img src="https://i.ibb.co.com/zVN7g4xB/Universitas-Tidar.png" alt="Untidar" class="h-14">
+            </div>
+            <h3 class="font-robotik text-2xl mb-6 neon-text-yellow uppercase italic tracking-widest">HMTMK UNTIDAR</h3>
+            <div class="flex justify-center gap-10 mb-10 text-3xl">
+                <a href="https://www.instagram.com/hmtmk_untidar" target="_blank" class="hover:text-yellow-500 transition"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@hmtmk_untidar" target="_blank" class="hover:text-yellow-500 transition"><i class="fab fa-tiktok"></i></a>
+                <a href="mailto:untidarhmtmk@gmail.com" target="_blank" class="hover:text-yellow-500 transition"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p class="text-gray-500 text-[10px] tracking-[0.2em] font-heading uppercase">
+                &copy; <span id="year"></span> Himpunan Mahasiswa Teknik Mekatronika Universitas Tidar.
+            </p>
+        </div>
+    </footer>
+
+    <div class="fixed bottom-8 right-8 z-[100] flex flex-col items-end">
+        <div id="wa-menu" class="glass mb-4 p-4 rounded-2xl border border-white/10 shadow-2xl transition-all duration-300 origin-bottom-right scale-0 opacity-0 pointer-events-none flex flex-col gap-3 w-64">
+            <p class="text-[10px] text-gray-400 font-heading uppercase tracking-widest text-center border-b border-white/10 pb-2 mb-1">KONTAK KAMI</p>
+            
+            <a href="https://wa.me/6285877152698?text=Halo%20Humas%20HMTMK,%20saya%20ingin%20mengirim%20surat%20masuk..." target="_blank" class="flex items-center gap-3 hover:bg-white/5 p-2 rounded-xl transition group">
+                <div class="w-10 h-10 bg-maroon/50 rounded-full flex items-center justify-center text-yellow-500 group-hover:scale-110 transition">
+                    <i class="fas fa-envelope-open-text"></i>
+                </div>
+                <div class="text-left">
+                    <p class="text-sm font-bold text-white font-robotik uppercase">Surat Masuk</p>
+                    <p class="text-[10px] text-gray-400">HUMAS</p>
+                </div>
+            </a>
+
+            <a href="https://wa.me/6282322886299?text=Halo%20Humas%20HMTMK,%20saya%20ingin%20mengajukan%20kerja%20sama%20Media%20Partner..." target="_blank" class="flex items-center gap-3 hover:bg-white/5 p-2 rounded-xl transition group">
+                <div class="w-10 h-10 bg-maroon/50 rounded-full flex items-center justify-center text-yellow-500 group-hover:scale-110 transition">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <div class="text-left">
+                    <p class="text-sm font-bold text-white font-robotik uppercase">Media Partner</p>
+                    <p class="text-[10px] text-gray-400">HUMAS</p>
+                </div>
+            </a>
+
+            <a href="https://wa.me/6287776652196?text=Halo%20HMTMK,%20saya%20ingin%20bertanya..." target="_blank" class="flex items-center gap-3 hover:bg-white/5 p-2 rounded-xl transition group">
+                <div class="w-10 h-10 bg-green-600/50 rounded-full flex items-center justify-center text-white group-hover:scale-110 transition">
+                    <i class="fab fa-whatsapp text-lg"></i>
+                </div>
+                <div class="text-left">
+                    <p class="text-sm font-bold text-white font-robotik uppercase">Tanya Umum</p>
+                    <p class="text-[10px] text-gray-400">Customer Service</p>
+                </div>
+            </a>
+        </div>
+
+        <button onclick="toggleWaMenu()" class="w-[80px] h-[80px] hover:scale-110 hover:rotate-6 transition-transform duration-300 relative">
+            <img src="https://i.ibb.co.com/hFxFKXHJ/mengenal-pengertian-serta-manfaat-bot-whatsapp.png" alt="CS HMTMK" class="w-full h-full object-contain drop-shadow-[0_8px_15px_rgba(37,211,102,0.4)]">
+        </button>
+    </div>
+
+    <div id="berita-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4">
+        <div onclick="closeBerita()" class="absolute inset-0 bg-black/90 backdrop-blur-md"></div>
+        <div class="glass w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl relative z-[110] border-t-4 border-yellow-500">
+            <button onclick="closeBerita()" class="absolute top-6 right-6 text-white text-2xl hover:text-yellow-500 z-50">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="modal-content" class="p-8">
+                </div>
+        </div>
+    </div>
+    
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        const API_URL = "https://script.google.com/macros/s/AKfycbxOVv6QO2xbnRtNx9DbIafrqWW6hsuSMdpPVWJensLGoiuUrDzHu-WF6ePohDi9SFjyBg/exec"; 
+
+        AOS.init({ duration: 1000, once: true });
+        if(document.getElementById('year')) document.getElementById('year').textContent = new Date().getFullYear();
+
+        let dataBeritaGlobal = [], dataGaleriGlobal = [], currentSlide = 0, totalSlides = 0, slideInterval;
+
+        document.addEventListener("DOMContentLoaded", () => loadAllData());
+
+        function loadAllData() {
+            const fetchOptions = { method: "GET", redirect: "follow" };
+            fetch(`${API_URL}?action=getAllData`, fetchOptions)
+                .then(res => res.json())
+                .then(data => {
+                    if(data.status === "error") throw new Error(data.message);
+                    renderSlider(data.slider);
+                    renderBerita(data.berita);
+                    initGaleri(data.galeri);
+                    renderProker(data.proker);
+                })
+                .catch(err => handleError("Sistem", err));
+        }
+
+        function renderSlider(data) {
+            const container = document.getElementById('slider-images');
+            const dotsContainer = document.getElementById('slider-dots');
+            if (document.getElementById('slider-loader')) document.getElementById('slider-loader').classList.add('hidden');
+            if (!container || !data || data.length === 0) return;
+            totalSlides = data.length;
+            container.innerHTML = data.map(item => `
+                <div class="carousel-slide flex-shrink-0 flex items-center justify-center bg-black">
+                    <img src="${item.foto}" onerror="this.src='https://via.placeholder.com/1920x1080?text=Error'" class="w-full h-auto md:h-screen md:object-cover object-contain">
+                </div>`).join('');
+            if (dotsContainer) dotsContainer.innerHTML = data.map((_, i) => `<div class="dot ${i === 0 ? 'active' : ''}" onclick="goToSlide(${i})"></div>`).join('');
+            currentSlide = 0; container.style.transform = "translateX(0%)"; startAutoPlay();
+        }
+
+        function renderBerita(data) {
+            const container = document.getElementById('berita-container');
+            if (document.getElementById('berita-loader')) document.getElementById('berita-loader').classList.add('hidden');
+            if (!data || data.length === 0) return;
+            dataBeritaGlobal = data;
+            const previewData = data.slice(0, 4);
+            container.innerHTML = previewData.map((item, i) => templateBerita(item, i)).join('');
+            if (data.length > 4 && !document.getElementById('berita-action-container')) {
+                const div = document.createElement('div');
+                div.id = 'berita-action-container';
+                div.innerHTML = `<button onclick="renderSemuaBerita()" class="btn-neon-yellow px-8 py-3 mt-8 rounded-full font-bold uppercase tracking-widest text-sm mx-auto block w-fit">Baca Pengumuman & Highlight Lainnya</button>`;
+                container.after(div);
+            }
+        }
+
+        function renderSemuaBerita() {
+            document.getElementById('berita-container').innerHTML = dataBeritaGlobal.map((item, i) => templateBerita(item, i)).join('');
+            if (document.getElementById('berita-action-container')) document.getElementById('berita-action-container').remove();
+            AOS.refresh();
+        }
+
+        function templateBerita(item, i) {
+            return `
+                <div onclick="openBerita(${i})" class="glass cursor-pointer overflow-hidden rounded-2xl flex flex-col border border-white/5 hover:border-yellow-500/50 transition-all group" data-aos="fade-up">
+                    <div class="h-48 overflow-hidden"><img src="${item.gambar}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500"></div>
+                    <div class="p-6 text-left">
+                        <div class="flex justify-between items-center mb-3 text-[10px]">
+                            <span class="bg-maroon text-white px-2 py-1 rounded font-bold uppercase tracking-widest">${item.tanggal}</span>
+                            <span class="text-yellow-500 uppercase font-bold">Klik Detail <i class="fas fa-arrow-right ml-1"></i></span>
+                        </div>
+                        <h4 class="font-bold text-xl neon-text-yellow uppercase mb-3 leading-tight tracking-tighter">${item.judul}</h4>
+                        <p class="text-sm text-gray-400 line-clamp-3">${item.isi}</p>
+                    </div>
+                </div>`;
+        }
+
+        function initGaleri(data) {
+            dataGaleriGlobal = data;
+            if (document.getElementById('galeri-loader')) document.getElementById('galeri-loader').classList.add('hidden');
+            const filterContainer = document.getElementById('filter-container');
+            const kategoriUnik = ["Semua", ...new Set(data.map(item => item.kategori))];
+            filterContainer.innerHTML = kategoriUnik.map(kat => `<button onclick="filterGaleri('${kat}')" class="filter-btn px-6 py-2 rounded-full border border-yellow-500 text-yellow-500 text-xs font-bold uppercase ${kat === 'Semua' ? 'active' : ''}">${kat}</button>`).join('');
+            renderGrid(data);
+        }
+
+        function renderGrid(data) {
+            document.getElementById('galeri-grid').innerHTML = data.map(item => `
+                <div class="relative aspect-square overflow-hidden rounded-xl glass border border-white/5 cursor-pointer group" onclick="openLightbox('${item.gambar}')">
+                    <img src="${item.gambar}" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="galeri-overlay absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+                        <h4 class="font-robotik text-yellow-500 text-sm uppercase">${item.nama}</h4>
+                        <p class="text-white text-[10px]">${item.tahun}</p>
+                    </div>
+                </div>`).join('');
+        }
+
+        function renderProker(data) {
+            if (document.getElementById('proker-loader')) document.getElementById('proker-loader').classList.add('hidden');
+            const container = document.getElementById('proker-container');
+            if (container && data) container.innerHTML = data.map(item => `
+                <div class="glass overflow-hidden rounded-2xl border border-white/5 border-t-4 border-maroon group" data-aos="zoom-in">
+                    <div class="h-48 overflow-hidden"><img src="${item.foto}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700"></div>
+                    <div class="p-6 text-left">
+                        <h4 class="font-robotik text-xl neon-text-yellow uppercase mb-3">${item.nama}</h4>
+                        <p class="text-sm text-gray-400 leading-relaxed">${item.deskripsi}</p>
+                    </div>
+                </div>`).join('');
+        }
+
+        function showSlide(n) {
+            const c = document.getElementById('slider-images'), d = document.querySelectorAll('.dot');
+            if (!c || totalSlides === 0) return;
+            currentSlide = (n + totalSlides) % totalSlides;
+            c.style.transform = `translateX(-${currentSlide * 100}%)`;
+            d.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
+        }
+        function nextSlide() { showSlide(currentSlide + 1); resetInterval(); }
+        function prevSlide() { showSlide(currentSlide - 1); resetInterval(); }
+        function goToSlide(n) { showSlide(n); resetInterval(); }
+        function startAutoPlay() { stopAutoPlay(); slideInterval = setInterval(() => showSlide(currentSlide + 1), 5000); }
+        function stopAutoPlay() { if(slideInterval) clearInterval(slideInterval); }
+        function resetInterval() { stopAutoPlay(); startAutoPlay(); }
+
+        function openBerita(i) {
+            const item = dataBeritaGlobal[i], m = document.getElementById('berita-modal'), c = document.getElementById('modal-content');
+            if(!item || !m || !c) return;
+            const isiAman = (item.isi || '').replace(/\n/g, '<br>');
+            c.innerHTML = `<img src="${item.gambar}" class="w-full h-80 object-cover rounded-2xl mb-8 border border-white/10 shadow-2xl"><p class="text-yellow-500 text-xs mb-2 uppercase font-bold">${item.tanggal}</p><h2 class="font-robotik text-3xl text-white uppercase mb-6 leading-tight">${item.judul}</h2><div class="text-gray-300 leading-relaxed text-lg italic">${isiAman}</div>`;
+            m.classList.remove('hidden'); document.body.style.overflow = 'hidden';
+        }
+
+        function closeBerita() { document.getElementById('berita-modal').classList.add('hidden'); document.body.style.overflow = 'auto'; }
+        function openLightbox(u) { document.getElementById('lightbox-img').src = u; document.getElementById('lightbox').classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+        function closeLightbox() { document.getElementById('lightbox').classList.add('hidden'); document.body.style.overflow = 'auto'; }
+        function filterGaleri(k) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.innerText === k));
+            renderGrid(k === "Semua" ? dataGaleriGlobal : dataGaleriGlobal.filter(item => item.kategori === k));
+        }
+        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('overlay').classList.toggle('hidden'); }
+        function toggleAccordion(e) {
+            const p = e.parentElement; p.classList.toggle('accordion-active');
+            const i = e.querySelector('.fa-chevron-down'); if(i) i.style.transform = p.classList.contains('accordion-active') ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+        function toggleWaMenu() {
+            const m = document.getElementById('wa-menu');
+            ['scale-0', 'opacity-0', 'pointer-events-none', 'scale-100', 'opacity-100', 'pointer-events-auto'].forEach(cl => m.classList.toggle(cl));
+        }
+        function handleError(s, e) { console.error(`Error loading ${s}:`, e); }
+    </script>
+</body>
+</html>
